@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAVO Restro Cafe — Mehsana</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8D5A3;
+      --cave:        #111009;
+      --stone:       #1C1610;
+      --stone-mid:   #28200F;
+      --warm:        #3A2E1A;
+      --cream:       #F5F0E6;
+      --cream-muted: rgba(245,240,230,0.65);
+      --cream-faint: rgba(245,240,230,0.35);
+      --gold-border: rgba(201,168,76,0.18);
+      --font-display:'Cormorant Garamond', Georgia, serif;
+      --font-body:   'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cave);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Typography ── */
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .eyebrow {
+      font-size: .65rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .eyebrow-line {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .eyebrow-line::before {
+      content: '';
+      flex: 0 0 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .eyebrow-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+    }
+    .eyebrow-center::before,
+    .eyebrow-center::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .text-gold        { color: var(--gold) !important; }
+    .text-cream-muted { color: var(--cream-muted) !important; }
+    .gold-divider {
+      width: 48px; height: 1px;
+      background: var(--gold);
+      margin: 1.2rem 0 1.6rem;
+    }
+    .gold-divider.mx-auto { margin: 1.2rem auto 1.6rem; }
+
+    /* ── Buttons ── */
+    .btn-cavo {
+      background: var(--gold);
+      color: var(--cave);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: .78rem 2rem;
+      border: none;
+      border-radius: 0;
+      transition: opacity .2s;
+    }
+    .btn-cavo:hover, .btn-cavo:focus { opacity: .82; color: var(--cave); }
+    .btn-cavo-outline {
+      background: transparent;
+      color: var(--cream);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: .78rem 2rem;
+      border: 1px solid rgba(245,240,230,.3);
+      border-radius: 0;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-cavo-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── Navbar ── */
+    #mainNav {
+      background: rgba(17,16,9,.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 1.1rem 2.5rem;
+      transition: padding .3s;
+    }
+    #mainNav.scrolled { padding: .65rem 2.5rem; }
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--gold) !important;
+      letter-spacing: .1em;
+    }
+    .navbar-brand span { font-style: italic; font-weight: 300; }
+    .nav-link {
+      font-size: .68rem !important;
+      letter-spacing: .18em !important;
+      text-transform: uppercase !important;
+      color: rgba(245,240,230,.7) !important;
+      transition: color .2s !important;
+      padding: .4rem .9rem !important;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    .navbar-toggler { border-color: var(--gold-border); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(to bottom, rgba(17,16,9,.2) 0%, rgba(17,16,9,.88) 100%),
+        url('home.png') center/cover no-repeat;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .64rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,.35);
+      padding: .35rem 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .hero-badge::before,
+    .hero-badge::after { content: ''; width: 16px; height: 1px; background: var(--gold); }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: .95;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: .9rem;
+      color: var(--cream-muted);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-rating .big-num {
+      font-family: var(--font-display);
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-rating .stars { color: var(--gold); font-size: .85rem; }
+    .hero-rating .label { font-size: .62rem; letter-spacing: .1em; color: var(--cream-faint); margin-top: .2rem; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .35rem;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      animation: heroScroll 2s ease-in-out infinite;
+    }
+    @keyframes heroScroll {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── Marquee ── */
+    .marquee-strip {
+      background: var(--gold);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: .9rem 0;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 24s linear infinite;
+    }
+    .marquee-inner span {
+      font-size: .67rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cave);
+      font-weight: 600;
+      padding: 0 2.5rem;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── About ── */
+    #about { background: var(--stone); }
+    .about-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.72);
+      transition: transform .6s ease;
+    }
+    .about-img-wrap:hover img { transform: scale(1.04); }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 55%, var(--stone));
+    }
+    .about-text-col { padding: 5rem 3.5rem; }
+    .stat-block {
+      border-left: 1px solid rgba(201,168,76,.3);
+      padding-left: 1rem;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: .64rem; letter-spacing: .1em; color: var(--cream-faint); margin-top: .2rem; }
+
+    /* ── Menu ── */
+    #menu { background: var(--cave); }
+    .menu-nav-pills { gap: 0; flex-wrap: wrap; }
+    .menu-nav-pills .nav-link {
+      font-size: .67rem !important;
+      letter-spacing: .2em !important;
+      text-transform: uppercase !important;
+      color: var(--cream-muted) !important;
+      border: 1px solid var(--gold-border) !important;
+      border-radius: 0 !important;
+      padding: .55rem 1.5rem !important;
+      margin: 0 !important;
+      transition: all .2s !important;
+    }
+    .menu-nav-pills .nav-link + .nav-link { border-left: none !important; }
+    .menu-nav-pills .nav-link.active,
+    .menu-nav-pills .nav-link:hover {
+      background: var(--gold) !important;
+      color: var(--cave) !important;
+      border-color: var(--gold) !important;
+    }
+    .menu-card-custom {
+      background: var(--stone-mid);
+      border: 1px solid var(--gold-border);
+      border-radius: 0;
+      padding: 1.75rem;
+      height: 100%;
+      transition: background .25s, transform .25s;
+    }
+    .menu-card-custom:hover { background: var(--warm); transform: translateY(-2px); }
+    .menu-tag {
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .menu-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: .45rem;
+    }
+    .menu-desc { font-size: .8rem; color: var(--cream-muted); line-height: 1.7; margin-bottom: 1rem; }
+    .menu-price { font-family: var(--font-display); font-size: 1.2rem; color: var(--gold); }
+    .menu-badge {
+      font-size: .58rem;
+      letter-spacing: .12em;
+      color: var(--cream-faint);
+      border: 1px solid var(--gold-border);
+      padding: .18rem .5rem;
+    }
+
+    /* ── Gallery ── */
+    #gallery { background: var(--stone); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 3px;
+    }
+    .g-cell {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .g-cell:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .g-cell img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.72);
+      transition: transform .5s ease, filter .3s;
+    }
+    .g-cell:hover img { transform: scale(1.07); filter: brightness(.95); }
+    .g-label {
+      position: absolute;
+      bottom: .8rem; left: .8rem;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(245,240,230,.85);
+      background: rgba(17,16,9,.65);
+      padding: .25rem .65rem;
+    }
+
+    /* ── Reviews ── */
+    #reviews { background: var(--cave); }
+    .review-card {
+      background: var(--stone-mid);
+      border: 1px solid var(--gold-border);
+      padding: 2.2rem;
+      height: 100%;
+    }
+    .review-stars { color: var(--gold); font-size: .8rem; letter-spacing: .08em; }
+    .review-text {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.75;
+      margin: .9rem 0;
+    }
+    .review-author { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-faint); }
+    .review-badge { color: var(--gold); margin-left: .3rem; }
+    .big-rating {
+      font-family: var(--font-display);
+      font-size: 5.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* ── Info Bar ── */
+    #info {
+      background: var(--stone);
+      border-top: 1px solid var(--gold-border);
+    }
+    .info-block {
+      padding: 3rem 2rem;
+      border-right: 1px solid var(--gold-border);
+    }
+    .info-block:last-child { border-right: none; }
+    .info-icon { font-size: 1.4rem; color: var(--gold); margin-bottom: .6rem; }
+    .info-lbl { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cream-faint); margin-bottom: .4rem; }
+    .info-val { font-size: .88rem; color: var(--cream); line-height: 1.65; }
+    .info-val a { color: var(--gold); }
+
+    /* ── CTA ── */
+    #cta {
+      background:
+        linear-gradient(rgba(17,16,9,.78), rgba(17,16,9,.78)),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover fixed;
+      padding: 7rem 2rem;
+      text-align: center;
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--cave);
+      border-top: 1px solid var(--gold-border);
+      padding: 2rem 3rem;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 1.25rem; color: var(--gold); letter-spacing: .1em; }
+    .footer-link { font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--cream-faint); transition: color .2s; }
+    .footer-link:hover { color: var(--gold); }
+    .footer-copy { font-size: .68rem; color: var(--cream-faint); }
+
+    /* ── Back to top ── */
+    #backToTop {
+      position: fixed;
+      bottom: 1.8rem; right: 1.8rem;
+      width: 44px; height: 44px;
+      background: var(--gold);
+      color: var(--cave);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+      z-index: 999;
+    }
+    #backToTop.show { opacity: 1; pointer-events: auto; }
+
+    /* ── Fade-in ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Misc ── */
+    .sec-pad { padding: 6rem 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 991px) {
+      .about-text-col { padding: 3rem 1.5rem; }
+      .about-img-wrap { min-height: 300px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, 185px);
+      }
+      .g-cell:first-child { grid-column: auto; grid-row: auto; }
+      .info-block { border-right: none; border-bottom: 1px solid var(--gold-border); }
+      .info-block:last-child { border-bottom: none; }
+    }
+    @media (max-width: 575px) {
+      #mainNav { padding: .9rem 1.2rem; }
+      .hero-h1 { font-size: 2.8rem; }
+      .about-text-col { padding: 2.5rem 1.2rem; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 200px); }
+      footer { padding: 1.8rem 1.2rem; flex-direction: column; gap: 1rem; text-align: center; }
+      .footer-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">CAVO <span>restro cafe</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav align-items-lg-center gap-1 mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#info">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="tel:09213560615" class="btn btn-cavo">Reserve a Table</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="container-fluid px-4 px-md-5 pb-5" style="padding-top:6rem;">
+      <div class="row align-items-end gy-4">
+        <div class="col-lg-8 col-xl-7">
+          <div class="hero-badge">Mehsana's Finest Dining Experience</div>
+          <p class="eyebrow mb-2">Cave-Inspired Luxury · Mehsana, Gujarat</p>
+          <h1 class="hero-h1">Where Every<br>Meal Becomes<br>A <em>Memory</em></h1>
+          <p class="hero-sub">Nestled on Radhanpur Road, CAVO blends cave-inspired ambience with culinary artistry — an escape from the ordinary, right in the heart of Mehsana.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="tel:09213560615" class="btn btn-cavo"><i class="bi bi-telephone me-2"></i>Reserve a Table</a>
+            <a href="#menu" class="btn btn-cavo-outline">Explore Menu</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-xl-3 offset-xl-2 text-lg-end">
+          <div class="hero-rating">
+            <div class="big-num">4.1</div>
+            <div class="stars">★★★★☆</div>
+            <div class="label">151 Reviews on Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <i class="bi bi-chevron-down"></i>
+      <span>Discover</span>
+    </div>
+  </section>
+
+  <!-- ══ MARQUEE ══ -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>✦ Dine-In Experience</span>
+      <span>✦ Kerbside Pickup</span>
+      <span>✦ Open Until 12 AM</span>
+      <span>✦ ₹400 – ₹1,400 Per Person</span>
+      <span>✦ Mehsana, Gujarat</span>
+      <span>✦ Cave-Inspired Ambience</span>
+      <span>✦ Signature Mocktails</span>
+      <span>✦ 151 Google Reviews</span>
+      <span>✦ Dine-In Experience</span>
+      <span>✦ Kerbside Pickup</span>
+      <span>✦ Open Until 12 AM</span>
+      <span>✦ ₹400 – ₹1,400 Per Person</span>
+      <span>✦ Mehsana, Gujarat</span>
+      <span>✦ Cave-Inspired Ambience</span>
+      <span>✦ Signature Mocktails</span>
+      <span>✦ 151 Google Reviews</span>
+    </div>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="row g-0">
+      <div class="col-lg-5">
+        <div class="about-img-wrap">
+          <img src="home.png" alt="CAVO Cafe interior ambience" />
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-text-col">
+          <p class="eyebrow-line mb-3">Our Story</p>
+          <h2 class="section-title fade-up" style="font-size:clamp(2rem,4vw,3rem);">
+            A Luxury <em>Cave Retreat</em><br>Right in Mehsana
+          </h2>
+          <div class="gold-divider"></div>
+          <p class="text-cream-muted mb-3 fade-up" style="font-size:.9rem; line-height:1.85;">
+            From the moment you step inside, CAVO transports you — every corner is beautifully crafted, warm, and aesthetic. A premium vibe that takes you worlds away from the everyday, right here in Mehsana.
+          </p>
+          <p class="text-cream-muted mb-4 fade-up" style="font-size:.9rem; line-height:1.85;">
+            Exceptional food, attentive service, and an atmosphere built with obsessive attention to detail. CAVO isn't just a restaurant — it's an experience guests keep coming back for.
+          </p>
+          <div class="row g-4 mt-1">
+            <div class="col-6 col-md-3 fade-up"><div class="stat-block"><div class="stat-num">4.1</div><div class="stat-label">Google Rating</div></div></div>
+            <div class="col-6 col-md-3 fade-up"><div class="stat-block"><div class="stat-num">151</div><div class="stat-label">Happy Reviews</div></div></div>
+            <div class="col-6 col-md-3 fade-up"><div class="stat-block"><div class="stat-num">12am</div><div class="stat-label">We Close Late</div></div></div>
+            <div class="col-6 col-md-3 fade-up"><div class="stat-block"><div class="stat-num">₹400</div><div class="stat-label">Starts From</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENU ══ -->
+  <section id="menu" class="sec-pad">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="eyebrow eyebrow-center mb-3">Curated Selection</p>
+        <h2 class="section-title fade-up" style="font-size:clamp(2rem,4vw,3rem);">A Menu Worth <em>Returning For</em></h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="text-cream-muted fade-up" style="font-size:.85rem;">From signature mocktails to artisan mains — crafted with care, plated with pride.</p>
+      </div>
+
+      <div class="d-flex justify-content-center mb-4">
+        <ul class="nav menu-nav-pills" id="menuTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-mains-btn" data-bs-toggle="tab" data-bs-target="#tab-mains" type="button" role="tab">Mains</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-starters-btn" data-bs-toggle="tab" data-bs-target="#tab-starters" type="button" role="tab">Starters</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-drinks-btn" data-bs-toggle="tab" data-bs-target="#tab-drinks" type="button" role="tab">Drinks</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-desserts-btn" data-bs-toggle="tab" data-bs-target="#tab-desserts" type="button" role="tab">Desserts</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="menuTabContent">
+
+        <!-- MAINS -->
+        <div class="tab-pane fade show active" id="tab-mains" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Chef's Pick</div><div class="menu-title">Cave-Style Pasta</div><p class="menu-desc">Handmade pasta in a rich slow-cooked sauce with artisan herbs and premium cheese, served in rustic stoneware.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹580</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Bestseller</div><div class="menu-title">CAVO Special Pizza</div><p class="menu-desc">Stone-baked thin crust with premium toppings, fresh mozzarella and signature house tomato base.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹540</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Non-Veg</div><div class="menu-title">Grilled Chicken Platter</div><p class="menu-desc">Juicy seasoned chicken grilled to perfection, with roasted vegetables and house dipping sauce.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹650</div><div class="menu-badge">NON-VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Popular</div><div class="menu-title">Pesto Mushroom Risotto</div><p class="menu-desc">Creamy Arborio rice with sautéed mushrooms, basil pesto, and a parmesan finish.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹620</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">New</div><div class="menu-title">Spicy Thai Noodle Bowl</div><p class="menu-desc">Rice noodles in aromatic Thai spice with fresh vegetables and a tangy peanut sauce.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹480</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Non-Veg</div><div class="menu-title">Butter Garlic Fish Fillet</div><p class="menu-desc">Pan-seared fresh fish fillet in rich butter garlic sauce with herb mashed potato.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹720</div><div class="menu-badge">NON-VEG</div></div></div></div>
+          </div>
+        </div>
+
+        <!-- STARTERS -->
+        <div class="tab-pane fade" id="tab-starters" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Bestseller</div><div class="menu-title">Smoked Paneer Tikka</div><p class="menu-desc">Premium paneer marinated in house spices, smoked over charcoal and finished with a signature glaze.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹420</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Popular</div><div class="menu-title">Crispy Calamari</div><p class="menu-desc">Golden-fried calamari rings with house aioli and a squeeze of fresh lemon.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹380</div><div class="menu-badge">NON-VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Chef's Pick</div><div class="menu-title">Bruschetta Platter</div><p class="menu-desc">Toasted sourdough with heirloom tomatoes, fresh basil, and aged balsamic glaze.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹280</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">New</div><div class="menu-title">Loaded Nachos</div><p class="menu-desc">Crispy tortilla chips with jalapeños, melted cheese, house salsa, guacamole, and sour cream.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹360</div><div class="menu-badge">VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Non-Veg</div><div class="menu-title">Chicken Satay Skewers</div><p class="menu-desc">Tender chicken on skewers marinated in lemongrass, served with peanut dipping sauce.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹440</div><div class="menu-badge">NON-VEG</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Popular</div><div class="menu-title">Spinach Artichoke Dip</div><p class="menu-desc">Warm creamy spinach and artichoke dip with toasted pita chips on the side.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹300</div><div class="menu-badge">VEG</div></div></div></div>
+          </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="tab-pane fade" id="tab-drinks" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Signature</div><div class="menu-title">Guava Martini Mocktail</div><p class="menu-desc">House-crafted guava blend with premium mixers, fresh mint, and a salted rim — our most-ordered drink.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹280</div><div class="menu-badge">MOCKTAIL</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Bestseller</div><div class="menu-title">CAVO Cave Cooler</div><p class="menu-desc">A signature blend of tropical juices, sparkling water, fresh lime, and a hint of ginger.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹240</div><div class="menu-badge">MOCKTAIL</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Popular</div><div class="menu-title">Mango Chilli Fizz</div><p class="menu-desc">Fresh mango purée with a chilli kick, topped with sparkling lime soda and tajin rim.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹260</div><div class="menu-badge">MOCKTAIL</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">New</div><div class="menu-title">Iced Hazelnut Latte</div><p class="menu-desc">Premium espresso over ice with hazelnut syrup and oat milk — served tall and cold.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹220</div><div class="menu-badge">COFFEE</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Refreshing</div><div class="menu-title">Watermelon Mint Slushie</div><p class="menu-desc">Blended fresh watermelon with spearmint and a hint of rose water, served icy cold.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹200</div><div class="menu-badge">MOCKTAIL</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Classic</div><div class="menu-title">Virgin Pina Colada</div><p class="menu-desc">Creamy coconut milk blended with pineapple and crushed ice — a beachside classic.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹250</div><div class="menu-badge">MOCKTAIL</div></div></div></div>
+          </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="tab-pane fade" id="tab-desserts" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Signature</div><div class="menu-title">Dark Chocolate Fondant</div><p class="menu-desc">Warm Belgian chocolate cake with a molten core, served with vanilla bean ice cream.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹360</div><div class="menu-badge">DESSERT</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Popular</div><div class="menu-title">New York Cheesecake</div><p class="menu-desc">Classic creamy cheesecake on a buttery biscuit base with fresh strawberry coulis.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹320</div><div class="menu-badge">DESSERT</div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card-custom fade-up"><div class="menu-tag">Chef's Pick</div><div class="menu-title">Classic Tiramisu</div><p class="menu-desc">Espresso-soaked ladyfingers, mascarpone cream, and cocoa dust — the Italian original.</p><div class="d-flex justify-content-between align-items-center"><div class="menu-price">₹340</div><div class="menu-badge">DESSERT</div></div></div></div>
+          </div>
+        </div>
+
+      </div><!-- /tab-content -->
+    </div>
+  </section>
+
+  <!-- ══ GALLERY ══ -->
+  <section id="gallery" class="sec-pad">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="eyebrow eyebrow-center mb-3">Gallery</p>
+        <h2 class="section-title fade-up" style="font-size:clamp(2rem,4vw,3rem);">The <em>Vibe</em> Speaks for Itself</h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="text-cream-muted fade-up" style="font-size:.85rem;">Loved by guests — captured in every corner.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-cell"><img src="Screenshot 2026-06-24 104354.png" alt="Cave ambience" /><div class="g-label">The Ambience</div></div>
+        <div class="g-cell"><img src="image.png"alt="Food plating" /><div class="g-label">Plating</div></div>
+        <div class="g-cell"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=80" alt="Mocktails" /><div class="g-label">Mocktails</div></div>
+        <div class="g-cell"><img src="Screenshot 2026-06-24 105611.png" alt="Interiors" /><div class="g-label">Interiors</div></div>
+        <div class="g-cell"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80" alt="Desserts" /><div class="g-label">Desserts</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ REVIEWS ══ -->
+  <section id="reviews" class="sec-pad">
+    <div class="container">
+      <div class="row align-items-center mb-5 gy-4">
+        <div class="col-lg-6">
+          <p class="eyebrow-line mb-3">Guest Stories</p>
+          <h2 class="section-title fade-up" style="font-size:clamp(2rem,4vw,3rem);">What Our <em>Guests</em> Say</h2>
+          <div class="gold-divider"></div>
+          <p class="text-cream-muted fade-up" style="font-size:.85rem;">Real experiences, straight from Google Reviews.</p>
+        </div>
+        <div class="col-lg-4 offset-lg-2 text-center text-lg-end fade-up">
+          <div class="big-rating">4.1</div>
+          <div class="text-gold mt-1" style="font-size:1.1rem; letter-spacing:.08em;">★★★★☆</div>
+          <p class="text-cream-muted mt-1" style="font-size:.72rem; letter-spacing:.08em;">Based on 151 Google Reviews</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★★</div><p class="review-text">"The ambience felt straight out of a luxury cave retreat — every corner beautifully designed, giving such a premium vibe."</p><div class="review-author">Nividha A. <span class="review-badge">✓ Verified</span></div></div></div>
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★★</div><p class="review-text">"Loved the vibe of this place. Food, service, everything was just perfect! Will definitely be coming back."</p><div class="review-author">Google Reviewer <span class="review-badge">✓ Verified</span></div></div></div>
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★★</div><p class="review-text">"Great service, cozy atmosphere, and mouth-watering menu options. Service by Vikas and Narayan was exceptional."</p><div class="review-author">Neel P. <span class="review-badge">✓ Local Guide</span></div></div></div>
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★☆</div><p class="review-text">"Atmosphere was nice, service and presentation very nice. A great spot in Mehsana for a special outing."</p><div class="review-author">Nirav D. <span class="review-badge">✓ Local Guide</span></div></div></div>
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★★</div><p class="review-text">"Perfect for a date night. The cave lighting, the music, the food — everything comes together beautifully."</p><div class="review-author">Priya M. <span class="review-badge">✓ Verified</span></div></div></div>
+        <div class="col-lg-4 col-md-6"><div class="review-card fade-up"><div class="review-stars">★★★★★</div><p class="review-text">"Best café in Mehsana without doubt. The guava martini mocktail alone is worth the visit. Highly recommend!"</p><div class="review-author">Arjun S. <span class="review-badge">✓ Verified</span></div></div></div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="https://maps.app.goo.gl/pAcpGxzuri2fpsWY6" target="_blank" class="btn btn-cavo-outline">
+          <i class="bi bi-google me-2"></i>Read All 151 Reviews on Google
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INFO ══ -->
+  <section id="info">
+    <div class="row g-0">
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-block">
+          <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="info-lbl">Location</div>
+          <div class="info-val">Radhanpur Rd, near Nayra Petrol Pump, Kunal, Mehsana, Gujarat 384002</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-block">
+          <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+          <div class="info-lbl">Hours</div>
+          <div class="info-val">Open Daily<br>Until 12:00 AM Midnight</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-block">
+          <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="info-lbl">Reservations</div>
+          <div class="info-val"><a href="tel:09213560615">092135 60615</a></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="info-block">
+          <div class="info-icon"><i class="bi bi-currency-rupee"></i></div>
+          <div class="info-lbl">Price Range</div>
+          <div class="info-val">₹400 – ₹1,400<br>Per Person</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section id="cta">
+    <div class="container text-center">
+      <p class="eyebrow eyebrow-center mb-4">Book Your Table</p>
+      <h2 class="cta-title">Ready for an <em>Unforgettable</em><br>Evening?</h2>
+      <p class="text-cream-muted mb-4 mx-auto" style="max-width:460px; font-size:.9rem; line-height:1.8;">
+        Call us to reserve your spot. Walk-ins welcome — but a table waits for those who plan ahead.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="tel:09213560615" class="btn btn-cavo"><i class="bi bi-telephone me-2"></i>Call — 092135 60615</a>
+        <a href="https://maps.app.goo.gl/pAcpGxzuri2fpsWY6" target="_blank" class="btn btn-cavo-outline"><i class="bi bi-map me-2"></i>Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="footer-logo">CAVO Restro Cafe</div>
+      <div class="d-flex gap-4">
+        <a href="#menu" class="footer-link">Menu</a>
+        <a href="#gallery" class="footer-link">Gallery</a>
+        <a href="#reviews" class="footer-link">Reviews</a>
+        <a href="#info" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-copy">© 2025 Cavo Restro Cafe, Mehsana. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Navbar shrink
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+    const ioNav = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { threshold: 0.35 });
+    sections.forEach(s => ioNav.observe(s));
+
+    // Scroll fade-in
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const ioFade = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (Array.from(fadeEls).indexOf(e.target) % 4) * 0.08 + 's';
+          e.target.classList.add('visible');
+          ioFade.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => ioFade.observe(el));
+
+    // Close mobile nav on link click
+    document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const bsCollapse = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+        if (bsCollapse) bsCollapse.hide();
+      });
+    });
+  </script>
+</body>
+</html>
